@@ -4,7 +4,9 @@ export interface Exercise {
   description: string
   videoUrl: string
   sets: number
-  reps: number
+  reps: number // numeric target used by the set counter (reps, seconds, steps or minutes)
+  repsLabel?: string // display label, e.g. "10-12 reps", "45 sec / side", "5 min"
+  section?: string // grouping title, e.g. "Pilates Core"
 }
 
 export interface ProgramDay {
@@ -20,7 +22,7 @@ export interface Program {
 }
 
 export interface ExerciseLog {
-  // reps completed for each finished set, e.g. [10, 10, 8]
+  // amount completed for each finished set, e.g. [10, 10, 8]
   setsDone: number[]
 }
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { WorkoutData, Exercise, ProgramDay } from '../types'
 import { genId } from '../utils/id'
-import { parseYouTubeId } from '../utils/youtube'
+import { parseVideo } from '../utils/youtube'
 
 interface Props {
   data: WorkoutData
@@ -16,7 +16,9 @@ const emptyExercise = (): Exercise => ({
   description: '',
   videoUrl: '',
   sets: 3,
-  reps: 10
+  reps: 10,
+  repsLabel: '',
+  section: ''
 })
 
 export default function ProgramView({ data, update }: Props) {
@@ -99,7 +101,7 @@ export default function ProgramView({ data, update }: Props) {
                       <div className="program-exercise-info">
                         <strong>{ex.name}</strong>
                         <span className="exercise-target">
-                          {ex.sets}×{ex.reps}{parseYouTubeId(ex.videoUrl) ? ' · 🎬' : ''}
+                          {ex.section ? `${ex.section} · ` : ''}{ex.sets} × {ex.repsLabel || `${ex.reps} reps`}{parseVideo(ex.videoUrl) ? ' · 🎬' : ''}
                         </span>
                       </div>
                       <div className="program-exercise-actions">
@@ -142,15 +144,22 @@ export default function ProgramView({ data, update }: Props) {
               placeholder="How to perform it..."
               onChange={e => setEditing({ ...editing, exercise: { ...editing.exercise, description: e.target.value } })}
             />
-            <label className="field-label">Reference video (YouTube URL)</label>
+            <label className="field-label">Section (optional grouping, e.g. "Pilates Core")</label>
+            <input
+              className="input"
+              value={editing.exercise.section ?? ''}
+              placeholder="e.g. Glute Activation & Strength"
+              onChange={e => setEditing({ ...editing, exercise: { ...editing.exercise, section: e.target.value } })}
+            />
+            <label className="field-label">Reference video (TikTok or YouTube URL)</label>
             <input
               className="input"
               value={editing.exercise.videoUrl}
-              placeholder="https://www.youtube.com/watch?v=..."
+              placeholder="https://www.tiktok.com/@user/video/..."
               onChange={e => setEditing({ ...editing, exercise: { ...editing.exercise, videoUrl: e.target.value } })}
             />
-            {editing.exercise.videoUrl && !parseYouTubeId(editing.exercise.videoUrl) && (
-              <p className="error">Not a recognizable YouTube link — it will open as a plain link.</p>
+            {editing.exercise.videoUrl && !parseVideo(editing.exercise.videoUrl) && (
+              <p className="error">Not a recognizable TikTok/YouTube link — it will open as a plain link.</p>
             )}
             <div className="field-row">
               <div className="field-half">
@@ -164,7 +173,7 @@ export default function ProgramView({ data, update }: Props) {
                 />
               </div>
               <div className="field-half">
-                <label className="field-label">Reps</label>
+                <label className="field-label">Reps (number)</label>
                 <input
                   className="input"
                   type="number"
@@ -174,6 +183,13 @@ export default function ProgramView({ data, update }: Props) {
                 />
               </div>
             </div>
+            <label className="field-label">Reps display label (optional — e.g. "10-12 reps", "45 sec / side", "5 min")</label>
+            <input
+              className="input"
+              value={editing.exercise.repsLabel ?? ''}
+              placeholder="Leave empty to show the number"
+              onChange={e => setEditing({ ...editing, exercise: { ...editing.exercise, repsLabel: e.target.value } })}
+            />
             <div className="modal-actions">
               <button className="button secondary" onClick={() => setEditing(null)}>Cancel</button>
               <button className="button" onClick={saveExercise} disabled={!editing.exercise.name.trim()}>Save</button>

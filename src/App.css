@@ -277,6 +277,15 @@ h2 { font-size: 1.35rem; letter-spacing: -0.3px; }
   border-radius: var(--radius-sm);
 }
 
+.section-header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin: 1.25rem 0 0.5rem;
+}
+
 .video-thumb {
   position: relative;
   display: block;
@@ -327,6 +336,44 @@ h2 { font-size: 1.35rem; letter-spacing: -0.3px; }
   width: 100%;
   height: 100%;
   border: none;
+}
+
+/* TikTok vertical player */
+.tiktok-thumb {
+  aspect-ratio: 9 / 16;
+  max-width: 240px;
+  margin: 0.6rem auto;
+  background: linear-gradient(160deg, #010101 0%, #2b2b2b 60%, #010101 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.tiktok-badge {
+  font-weight: 700;
+  color: #fff;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.tiktok-badge::before { content: '♪ '; color: #25f4ee; }
+.tiktok-badge::after { content: ''; }
+
+.tiktok-hint {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.75rem;
+}
+
+.tiktok-thumb .video-play { position: static; transform: none; }
+
+.tiktok-frame {
+  aspect-ratio: 9 / 16;
+  max-width: 325px;
+  max-height: 620px;
+  margin: 0.6rem auto;
 }
 
 .video-link {

@@ -94,15 +94,19 @@ export default function TodayView({ data, update }: Props) {
             {complete ? '🎉 Workout complete!' : `${doneSets} / ${totalSets} sets done`}
           </p>
 
-          {programDay.exercises.map(ex => {
+          {programDay.exercises.map((ex, exIndex) => {
             const done = setsDoneFor(ex.id)
             const exDone = done.length >= ex.sets
+            const prevSection = exIndex > 0 ? programDay.exercises[exIndex - 1].section : undefined
+            const showSection = ex.section && ex.section !== prevSection
             return (
-              <div key={ex.id} className={`exercise-card ${exDone ? 'done' : ''}`}>
+              <div key={ex.id}>
+              {showSection && <h4 className="section-header">{ex.section}</h4>}
+              <div className={`exercise-card ${exDone ? 'done' : ''}`}>
                 <div className="exercise-head">
                   <div>
                     <h3>{exDone ? '✅ ' : ''}{ex.name}</h3>
-                    <p className="exercise-target">{ex.sets} sets × {ex.reps} reps</p>
+                    <p className="exercise-target">{ex.sets} × {ex.repsLabel ?? `${ex.reps} reps`}</p>
                   </div>
                   <button
                     className="icon-btn small"
@@ -138,6 +142,7 @@ export default function TodayView({ data, update }: Props) {
                     </span>
                   )}
                 </div>
+              </div>
               </div>
             )
           })}
